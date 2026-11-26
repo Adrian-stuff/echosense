@@ -6,7 +6,9 @@ Mapping (fixed during development, identical for every user):
   azimuth and elevation relative to the user's ears.
 * **Distance** - nearer = faster repetition and louder (a "parking sensor"
   metaphor most people already know). Inside ``urgent_distance`` the pings
-  merge into a rapid burst.
+  merge into a rapid burst. ``interval_scale`` (the user's "sound interval"
+  setting) stretches or shortens the gaps outside that distance; the urgent
+  burst is never slowed, so "very close" always sounds the same.
 * **Kind / height band** - pitch and pattern:
     - body-height obstacle: mid tone
     - low obstacle (tripping hazard): low tone
@@ -95,6 +97,7 @@ class Sonifier:
         self.profile = profile
         self.urgent = urgent_distance
         self.enabled = True
+        self.interval_scale = 1.0
         self.on_ping = on_ping  # callback(cue, onset_wall_time)
         self._cues: list[dict] = []
         self._voices: dict = {}
@@ -117,7 +120,8 @@ class Sonifier:
             base = 0.075
         else:
             x = min(1.0, max(0.0, (r - self.urgent) / max(0.3, self.range_limit - self.urgent)))
-            base = 0.11 + 0.79 * x ** 1.2
+            # never faster than just outside the urgent zone, so the burst stays distinct
+            base = max(0.11, (0.11 + 0.79 * x ** 1.2) * self.interval_scale)
         return base * (1.35 if rank else 1.0)
 
     def gain(self, r: float, rank: int) -> float:

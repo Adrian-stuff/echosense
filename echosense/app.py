@@ -58,6 +58,7 @@ class EchoSense:
         self.engine.master_gain = volume_gain(s.volume)
         self.hrtf = StructuralHRTF(a["sample_rate"], a["head_radius"])
         self.sonifier = Sonifier(a["sample_rate"], self.hrtf, cfg["ranges"][s.range], s.profile, on_ping=self._on_ping)
+        self.sonifier.interval_scale = s.sound_interval
         self.engine.generators.append(self.sonifier)
         self.browser_tap = BrowserTap(self.engine)
         self.events: deque = deque(maxlen=200)
@@ -512,7 +513,10 @@ class EchoSense:
             "metrics": self.metrics(),
             "audio": {"driver": getattr(self.driver, "name", ""), "peak_dbfs": round(self.engine.peak_dbfs, 1),
                       "limiting": self.engine.limiting, "pings": self.sonifier.pings, "underruns": self.engine.underruns,
-                      "speech": self.speech.backend},
+                      "speech": self.speech.backend, "interval_scale": self.sonifier.interval_scale,
+                      # seconds between beeps for a lone obstacle, so the UIs can show what the setting means
+                      "beep_gap": {"near": round(self.sonifier.interval(1.0, 0), 2),
+                                   "far": round(self.sonifier.interval(self.cfg["ranges"][self.settings.s.range], 0), 2)}},
             "training": self.trainer.to_dict(), "logging": self.logger.active,
             "log_path": str(self.logger.path) if self.logger.active else None,
             "recording": self.recorder.path if self.recorder else None,
@@ -673,6 +677,12 @@ class EchoSense:
             self.settings.update(sensitivity=value)
             self.processor.set_sensitivity(value)
             self.event("info", f"Sensitivity {value}")
+        elif key == "sound_interval":
+            v = float(value)
+            if not math.isfinite(v):
+                raise ValueError("Sound interval must be a number.")
+            self.settings.update(sound_interval=v)  # clamped to 0.5-2.0 on save
+            self.sonifier.interval_scale = self.settings.s.sound_interval
         elif key == "warning_distance":
             self.settings.update(warning_distance=float(value))
         elif key in ("mount_height", "mount_pitch"):

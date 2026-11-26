@@ -11,6 +11,7 @@ from typing import Optional
 RANGES = ("near", "medium", "far")
 MODES = ("continuous", "warning")
 SENSITIVITIES = ("low", "normal", "high")
+SOUND_INTERVAL = (0.5, 2.0)  # multiplier on the time between beeps (the close-range burst is fixed)
 
 
 @dataclass
@@ -22,6 +23,7 @@ class UserSettings:
     warning_distance: float = 1.2
     sensitivity: str = "normal"  # low | normal | high: evidence needed before an obstacle is cued
     profile: str = "tone"  # tone | click | soft
+    sound_interval: float = 1.0  # 0.5 = beeps twice as close together, 2.0 = twice as far apart
     report_off_path: bool = False
     logging: bool = False  # session logging is for the evaluation period only
     near_mode: bool = False  # hardware near mode where the sensor has it, plus close-range memory
@@ -61,6 +63,11 @@ class SettingsStore:
             s.mode = "continuous"
         if s.sensitivity not in SENSITIVITIES:
             s.sensitivity = "normal"
+        try:
+            v = float(s.sound_interval)
+        except (TypeError, ValueError):
+            v = 1.0
+        s.sound_interval = round(min(SOUND_INTERVAL[1], max(SOUND_INTERVAL[0], v if v == v else 1.0)), 2)
 
     def save(self):
         with self._lock:

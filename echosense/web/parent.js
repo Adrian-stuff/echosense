@@ -321,6 +321,49 @@ function drawFrame(meta,pixels,color=false){
   }
   context.putImageData(image,0,0);$('feed-empty').hidden=true;
 }
+// Colour camera: drawn at twice its streamed size so labels stay sharp, with the obstacles
+// EchoSense has confirmed boxed on top (the same projection the device console uses).
+const KIND_COLOR={body:'#ffb020',head:'#ff4f7b',low:'#45c8f5',drop:'#a98bff'};
+const OBSTACLE={person:'Person',pole:'Pole',vehicle:'Vehicle',wall:'Wall',object:'Object',low:'Low obstacle',overhang:'Overhang',hole:'Hole',step:'Step down',curb:'Curb',unknown:'Obstacle'};
+let colorBuffer=null;
+function drawColor(meta,pixels){
+  const scale=2,width=meta.w*scale,height=meta.h*scale;
+  if(!colorBuffer||colorBuffer.width!==meta.w||colorBuffer.height!==meta.h){colorBuffer=document.createElement('canvas');colorBuffer.width=meta.w;colorBuffer.height=meta.h;}
+  const buffer=colorBuffer.getContext('2d'),image=buffer.createImageData(meta.w,meta.h);
+  for(let i=0,j=0;i<meta.w*meta.h;i++,j+=4){image.data[j]=pixels[i*3];image.data[j+1]=pixels[i*3+1];image.data[j+2]=pixels[i*3+2];image.data[j+3]=255;}
+  buffer.putImageData(image,0,0);
+  if(feed.width!==width||feed.height!==height){feed.width=width;feed.height=height;}
+  context.imageSmoothingEnabled=true;context.drawImage(colorBuffer,0,0,width,height);
+  if($('overlay-toggle').checked)drawObstacles(meta,scale);
+  $('feed-empty').hidden=true;
+  $('frame-detail').textContent=`${meta.intr.label||'Color camera'} · ${meta.w*meta.stride} × ${meta.h*meta.stride}`;
+}
+function drawObstacles(meta,scale){
+  if(!state?.tracks||!state.mount)return;
+  const ci=meta.intr,stride=meta.stride,base=ci.baseline||0,tilt=-state.mount.pitch*Math.PI/180,c=Math.cos(tilt),s=Math.sin(tilt),mount=state.mount.height;
+  // body frame (x right, y up from the floor, z forward) -> camera (x right, y down, z forward)
+  const toCamera=(x,y,z)=>{const yb=y-mount;return [x,-c*yb-s*z,-s*yb+c*z];};
+  const project=p=>p[2]>0.05?[(ci.fx*(p[0]+base)/p[2]+ci.cx)/stride*scale,(ci.fy*p[1]/p[2]+ci.cy)/stride*scale]:null;
+  const cued=new Set((state.cues||[]).map(cue=>cue.id));
+  context.lineWidth=3;context.font='600 15px -apple-system,BlinkMacSystemFont,sans-serif';
+  const placed=[];
+  for(const track of state.tracks){
+    if(!track.confirmed||track.suppressed)continue;
+    const [x0,x1,z0]=track.box,drop=track.kind==='drop',y0=drop?0:Math.max(0,track.h_min),y1=drop?0.05:track.h_max;
+    const points=[[x0,y0,z0],[x1,y0,z0],[x0,y1,z0],[x1,y1,z0]].map(p=>project(toCamera(...p))).filter(Boolean);
+    if(points.length<2)continue;
+    const us=points.map(p=>p[0]),vs=points.map(p=>p[1]),u0=Math.min(...us),u1=Math.max(...us),v0=Math.min(...vs),v1=Math.max(...vs);
+    const color=track.in_path?KIND_COLOR[track.kind]||'#ffffff':'#9aa7b8';
+    context.globalAlpha=cued.has(track.id)?1:0.7;context.strokeStyle=color;
+    context.strokeRect(u0,v0,Math.max(3,u1-u0),Math.max(3,v1-v0));
+    const text=`${OBSTACLE[track.label]||track.label||'Obstacle'} · ${track.r.toFixed(1)} m`,textWidth=context.measureText(text).width+12;let top=Math.max(0,v0-24);
+    while(placed.some(r=>u0<r[0]+r[2]&&r[0]<u0+textWidth&&top<r[1]+22&&r[1]<top+22))top+=24; // stack labels that would overlap
+    placed.push([u0,top,textWidth]);
+    context.fillStyle='rgba(10,17,27,.85)';context.fillRect(u0,top,textWidth,22);
+    context.fillStyle=color;context.fillText(text,u0+6,top+16);
+  }
+  context.globalAlpha=1;
+}
 function connect(){
   if(gate.locked)return;
   const socket=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`);ws=socket;socket.binaryType='arraybuffer';
@@ -332,7 +375,7 @@ function connect(){
       const type=new Uint8Array(event.data)[0];if(type===2){playAudio(new Int16Array(event.data,4));return;}
       const length=new DataView(event.data).getUint32(4,true),meta=JSON.parse(decoder.decode(new Uint8Array(event.data,8,length)));
       if(type===1){state=meta;lastFrame=Date.now();if(session&&meta.supervision?.id===session.id){session={...session,...meta.supervision};if(session.status!=='active')ownsConnection=false;}if($('view-select').value==='depth')drawFrame(meta,new Uint16Array(event.data,8+length));}
-      if(type===3&&$('view-select').value==='color'){lastRgb=Date.now();drawFrame(meta,new Uint8Array(event.data,8+length),true);}
+      if(type===3&&$('view-select').value==='color'){lastRgb=Date.now();drawColor(meta,new Uint8Array(event.data,8+length));}
     }catch(error){console.error('EchoSense stream:',error);}
   };
   socket.onclose=async()=>{
@@ -344,7 +387,21 @@ function connect(){
   };
   socket.onerror=()=>socket.close();
 }
-$('view-select').onchange=()=>{lastRgb=0;context.clearRect(0,0,feed.width,feed.height);$('feed-empty').hidden=false;$('view-label').textContent=$('view-select').value==='color'?'Color camera':'Depth view';send({t:'rgb',on:$('view-select').value==='color'});};
+$('view-select').onchange=()=>{lastRgb=0;context.clearRect(0,0,feed.width,feed.height);$('feed-empty').hidden=false;$('view-label').textContent=$('view-select').value==='color'?'Color camera':'Depth view';$('overlay-wrap').hidden=$('view-select').value!=='color';send({t:'rgb',on:$('view-select').value==='color'});};
+let intervalEditing=false;
+function renderSoundInterval(){
+  const slider=$('sound-interval'),value=state.settings.sound_interval??1,gap=state.audio?.beep_gap,practice=state.training.active||session?.status==='active';
+  if(!intervalEditing)slider.value=value;
+  $('sound-interval-value').textContent=`×${(+slider.value).toFixed(1)}`;
+  slider.disabled=$('sound-interval-reset').disabled=!can('configure')||practice;
+  $('sound-interval-help').textContent=practice?'Pause supervised practice to change the sound interval.':gap?`Now: a beep every ${gap.near.toFixed(2)} s for an obstacle 1 m away, every ${gap.far.toFixed(2)} s at ${state.range_m} m.`:'';
+}
+function setSoundInterval(value){
+  if(!send({t:'setting',key:'sound_interval',value:+value}))toast('EchoSense is not connected.');
+}
+$('sound-interval').oninput=()=>{intervalEditing=true;$('sound-interval-value').textContent=`×${(+$('sound-interval').value).toFixed(1)}`;};
+$('sound-interval').onchange=()=>{setSoundInterval($('sound-interval').value);setTimeout(()=>{intervalEditing=false;},600);};
+$('sound-interval-reset').onclick=()=>{$('sound-interval').value=1;setSoundInterval(1);};
 function renderState(){
   if(gate.locked)return;
   const ready=fresh();$('connection').textContent=ready?'Connected on local network':'Device disconnected';$('connection').className=`connection${ready?' online':''}`;
@@ -354,8 +411,10 @@ function renderState(){
   const simulated=/sim|fake/.test(state.source),health=state.health==='ok'?'Sensor responding':state.health.replaceAll('_',' ');
   $('source-label').textContent=state.source_label||state.source;$('source-notice').className=`notice${simulated?' simulation':''}`;
   $('source-notice').textContent=simulated?'Simulator connected · View and readings are simulated.':state.health==='ok'?'EchoSense is streaming. Stay nearby during practice.':`Sensor needs attention: ${health}. Pause and check the device.`;
-  $('sensor-health').textContent=health;$('battery').textContent=state.battery.percent==null?'Unavailable':`${Math.round(state.battery.percent)}%`;$('battery-note').textContent='(simulated)';$('range').textContent=`${state.range_m} m`;$('audio-mode').textContent=state.training.active?'Training sounds':state.settings.mode;
-  $('frame-detail').textContent=`${state.intr.w} × ${state.intr.h} · ${state.metrics.fps} fps`;$('view-select').options[1].disabled=!state.has_rgb;
+  $('sensor-health').textContent=health;$('battery').textContent=state.battery.percent==null?'Unavailable':`${Math.round(state.battery.percent)}%`;$('battery-note').textContent='(simulated)';$('range').textContent=`${state.range_m} m`;$('audio-mode').textContent=state.training.active?'Training sounds':`${state.settings.mode} · beeps ×${(state.settings.sound_interval??1).toFixed(1)}`;
+  if($('view-select').value!=='color')$('frame-detail').textContent=`${state.intr.w} × ${state.intr.h} · ${state.metrics.fps} fps`;$('view-select').options[1].disabled=!state.has_rgb;$('view-select').options[1].textContent=state.has_rgb?'Color camera':'Color camera (not on this sensor)';
+  if(!state.has_rgb&&$('view-select').value==='color'&&!recorder){$('view-select').value='depth';$('view-select').onchange();toast('This sensor has no color camera. Showing the depth view.');}
+  renderSoundInterval();
   if(recorder&&!viewFresh())stopRecording();
   const details=$('device-details');details.replaceChildren();
   for(const [key,value]of Object.entries({'Source':`${state.source_label||state.source}${simulated?' · simulated':''}`,'Sensor health':health,'Camera':state.has_rgb?'Color and depth available':'Depth only','Battery':`${$('battery').textContent} · simulated`,'Child fitting':state.settings.fitting_checked?'Measurements saved; verify the mount before use':'Not checked — complete child fitting','Training':state.training.active?'Virtual training sounds':'Live obstacle cues','Local storage':'This browser; back up important footage'})){

@@ -557,7 +557,7 @@ function updatePanels(s) {
 
   $('settings-kv').innerHTML = [
     ['Power', set.power ? 'on' : 'off'], ['Volume', `${set.volume} / 10`], ['Range', `${set.range} (${s.range_m} m)`],
-    ['Mode', set.mode], ['Sound', set.profile], ['Audio out', s.audio.driver], ['Speech', s.audio.speech],
+    ['Mode', set.mode], ['Sound', set.profile], ['Beep interval', `×${(set.sound_interval ?? 1).toFixed(1)}`], ['Audio out', s.audio.driver], ['Speech', s.audio.speech],
     ['Peak', `${s.audio.peak_dbfs.toFixed(1)} dBFS${s.audio.limiting ? ' · limiting' : ''}`],
   ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('b-power').classList.toggle('on', set.power);
@@ -572,6 +572,8 @@ function updatePanels(s) {
   syncSlider('m-height', s.mount.height, 'o-height', (v) => `${(+v).toFixed(2)} m`);
   syncSlider('m-pitch', s.mount.pitch, 'o-pitch', (v) => `${(+v).toFixed(1)}°`);
   syncSlider('c-warn', set.warning_distance, 'o-warn', (v) => `${(+v).toFixed(1)} m`);
+  syncSlider('c-interval', set.sound_interval ?? 1, 'o-interval', (v) => `×${(+v).toFixed(1)}`);
+  if (s.audio.beep_gap) $('interval-meta').textContent = `A beep every ${s.audio.beep_gap.near.toFixed(2)} s at 1 m, ${s.audio.beep_gap.far.toFixed(2)} s at ${s.range_m} m. Closer than 0.6 m is always a rapid burst.`;
   syncSlider('s-batt', s.battery.percent, 'o-batt', (v) => `${(+v).toFixed(0)}%`);
   document.querySelectorAll('#zone button').forEach((b) => b.classList.toggle('on', (b.dataset.zone === 'fov') === !!set.report_off_path));
   document.querySelectorAll('#sens button').forEach((b) => b.classList.toggle('on', b.dataset.sens === (set.sensitivity || 'normal')));
@@ -817,6 +819,7 @@ const sliderSetting = (id, key, simKey) => {
 sliderSetting('m-height', 'mount_height');
 sliderSetting('m-pitch', 'mount_pitch');
 sliderSetting('c-warn', 'warning_distance');
+sliderSetting('c-interval', 'sound_interval');
 sliderSetting('s-batt', 'battery');
 
 document.querySelectorAll('#views button').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
