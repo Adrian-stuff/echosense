@@ -1,5 +1,7 @@
 # Echo-Sense — device software, simulator and virtual Orange Pi
 
+**Research paper:** [docs/paper](docs/paper/Echo-Sense_Research_Proposal.pdf) ([Word file](docs/paper/Echo-Sense_Research_Proposal.docx))
+
 **Research title:** *Design and Development of Echo-Sense: A Depth-Sensing Assistive Device with Spatial Audio and Parent Monitoring for Children with Visual and Motor Impairments in Barangay Maysan*
 
 Software for the Echo-Sense assistive device: a chest-mounted **Kinect v2** depth sensor
