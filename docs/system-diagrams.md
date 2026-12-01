@@ -2,9 +2,9 @@
 
 ## Figure 1. Context-level diagram
 
-![EchoSense exchanges data with a child user, a parent or caregiver, and a Kinect or test depth source.](figures/echosense-context-dfd.svg)
+![EchoSense exchanges data with a child user and a parent or caregiver.](figures/echosense-context-dfd.svg)
 
-The context diagram treats the assistive device and parent dashboard as a single system. The sensor provides depth frames and supported color. EchoSense sends cues and spoken alerts to the child. The parent or caregiver manages access and fitting, supervises training, enters the child’s pointing responses, and reviews footage and reports.
+The context diagram treats the assistive device (including its depth sensor) and parent dashboard as a single system. EchoSense sends cues and spoken alerts to the child. The parent or caregiver manages access and fitting, supervises training, enters the child’s pointing responses, and reviews footage and reports.
 
 ## Figure 2. Level 1 data-flow diagram
 
