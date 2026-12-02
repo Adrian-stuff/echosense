@@ -37,13 +37,18 @@ def test_auth_http_flow(tmp_path):
             with pytest.raises(WSServerHandshakeError) as denied:
                 await client.ws_connect("/ws", headers={"Origin": origin})
             assert denied.value.status == 401
-            body = {"username": "parent", "password": PASSWORD, "code": server.auth.setup_code}
+            body = {"username": "parent", "password": PASSWORD, "code": server.auth.setup_code, "accept_terms": True}
             # Account setup cannot be initiated from another site or without the device code.
             assert (await client.post("/api/auth/setup", json=body)).status == 403
             assert (await client.post("/api/auth/setup", headers={"Origin": "https://other.example"}, json=body)).status == 403
             bad = await client.post("/api/auth/setup", headers={"Origin": origin}, json={**body, "code": "wrong"})
             assert bad.status == 400
             assert not server.auth.has_account()
+            # The owner must accept the Terms of Use and Privacy Notice before the account exists.
+            no_terms = await client.post("/api/auth/setup", headers={"Origin": origin}, json={**body, "accept_terms": False})
+            assert no_terms.status == 400
+            assert not server.auth.has_account()
+            assert (await client.get("/terms")).status == 200
             response = await client.post("/api/auth/setup", headers={"Origin": origin}, json=body)
             assert response.status == 200
             cookie = response.cookies[COOKIE]
@@ -55,6 +60,7 @@ def test_auth_http_flow(tmp_path):
             assert (await client.post("/api/auth/setup", headers={"Origin": origin}, json=body)).status == 409
             status = await (await client.get("/api/auth/status")).json()
             assert status["username"] == "parent" and status["authenticated"]
+            assert [c["kind"] for c in server.auth.consents("parent")] == ["terms"]
             csrf = status["csrf"]
             assert (await client.post("/api/auth/logout", headers={"Origin": origin}, json={})).status == 403
             with pytest.raises(WSServerHandshakeError) as denied:

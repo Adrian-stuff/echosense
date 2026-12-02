@@ -37,6 +37,7 @@
     byId('code-label').textContent=invited?'Caregiver invitation code':'Device setup code';
     byId('setup-help').textContent=invited?'Invitations expire after 24 hours and can be used once.':'Find this code in the terminal running EchoSense. It lets the device owner create the first account.';
     byId('confirm-field').hidden=!creating; byId('confirm-password').required=creating;
+    byId('terms-field').hidden=!creating; byId('accept-terms').required=creating;
     byId('password-help').hidden=!creating;
     byId('password').autocomplete=creating?'new-password':'current-password';
     byId('password').minLength=creating?15:1;
@@ -98,11 +99,12 @@
     loginForm.onsubmit=async event=>{
       event.preventDefault();
       if ((setup||invited)&&byId('password').value!==byId('confirm-password').value) {message('Passwords do not match.','error');return;}
+      if ((setup||invited)&&!byId('accept-terms').checked) {message('Read and accept the Terms of Use and Privacy Notice to create an account.','error');return;}
       byId('auth-submit').disabled=true; message('Connecting to your family’s space…');
       try {
         await request(`/api/auth/${setup?'setup':invited?'accept-invite':'login'}`,{
           username:byId('username').value.trim(),password:byId('password').value,
-          ...((setup||invited)?{code:byId('setup-code').value.trim()}:{})});
+          ...((setup||invited)?{code:byId('setup-code').value.trim(),accept_terms:byId('accept-terms').checked}:{})});
         location.replace('/parents');
       } catch(error) {
         message(error.message,'error');byId('password').value='';byId('confirm-password').value='';byId('auth-submit').disabled=false;
