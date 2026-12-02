@@ -2,6 +2,18 @@
 
 **Research paper:** [docs/paper](docs/paper/Echo-Sense_Research_Proposal.pdf) ([Word file](docs/paper/Echo-Sense_Research_Proposal.docx))
 
+**Group documents** (in [docs/paper](docs/paper)):
+
+| Document | PDF | Word |
+|---|---|---|
+| Terms of Use, Privacy Notice, letters of request and consent forms (Appendices A to H) | [PDF](docs/paper/Echo-Sense_Terms_Privacy_and_Consent_Forms.pdf) | [Word](docs/paper/Echo-Sense_Terms_Privacy_and_Consent_Forms.docx) |
+| Data gathering form for children and parents | [PDF](docs/paper/ECHO_SENSE_Sample-Data-Gathering-Form.pdf) | [Word](docs/paper/ECHO_SENSE_Sample-Data-Gathering-Form.docx) |
+| Thematic outline | [PDF](docs/paper/ECHO-SENSE-THEMATIC-OUTLINE.pdf) | [Word](docs/paper/ECHO-SENSE-THEMATIC-OUTLINE.docx) |
+| Tech stack inventory sheet | [PDF](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.pdf) | [Word](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.docx) |
+| Purposive sampling matrix | [PDF](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.pdf) | [Word](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.docx) |
+
+Machine design (Figure 4 of the paper): [docs/figures/echosense-machine-design.png](docs/figures/echosense-machine-design.png)
+
 **Research title:** *Design and Development of Echo-Sense: A Depth-Sensing Assistive Device with Spatial Audio and Parent Monitoring for Children with Visual and Motor Impairments in Barangay Maysan*
 
 Software for the Echo-Sense assistive device: a chest-mounted **Kinect v2** depth sensor
