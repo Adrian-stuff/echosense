@@ -25,7 +25,7 @@ from aiohttp import WSMsgType, web
 
 from .app import EchoSense
 from .config import WEB_DIR
-from .auth import AuthStore, COOKIE, SESSION_SECONDS, ROLE_PERMISSIONS
+from .auth import AuthStore, COOKIE, SESSION_SECONDS, ROLE_PERMISSIONS, TERMS_REQUIRED
 from .device.supervision import SupervisedTraining, number
 from .sensors.presets import coverage
 
@@ -70,6 +70,7 @@ class ConsoleServer:
         self.web = web.Application(client_max_size=8192,
                                    middlewares=[self._security_headers, self._authenticate, self._revalidate])
         self.web.router.add_get("/login", self.login_page)
+        self.web.router.add_get("/terms", self.terms_page)
         self.web.router.add_get("/api/auth/status", self.auth_status)
         self.web.router.add_post("/api/auth/setup", self.auth_setup)
         self.web.router.add_post("/api/auth/login", self.auth_login)
@@ -114,7 +115,7 @@ class ConsoleServer:
 
     @web.middleware
     async def _authenticate(self, request, handler):
-        public = {"/login", "/api/auth/status", "/api/auth/setup", "/api/auth/login",
+        public = {"/login", "/terms", "/api/auth/status", "/api/auth/setup", "/api/auth/login",
                   "/static/auth.js", "/static/auth.css", "/static/parent.css", "/api/auth/accept-invite"}
         # Validate websocket origins as well as HTTP mutations, including login/setup.
         if request.method not in ("GET", "HEAD") or request.path == "/ws":
@@ -155,9 +156,11 @@ class ConsoleServer:
             body = await request.json()
         except (ValueError, UnicodeDecodeError):
             raise web.HTTPBadRequest(text="Invalid account details.") from None
-        if not isinstance(body, dict) or any(not isinstance(v, str) for v in body.values()):
+        # Every field is text, except the yes/no acceptance of the Terms of Use and Privacy Notice.
+        if not isinstance(body, dict) or any(
+                not isinstance(v, bool) if k == "accept_terms" else not isinstance(v, str) for k, v in body.items()):
             raise web.HTTPBadRequest(text="Invalid account details.")
-        if any(len(v) > 128 for v in body.values()):
+        if any(isinstance(v, str) and len(v) > 128 for v in body.values()):
             raise web.HTTPBadRequest(text="Account details are too long.")
         return body
 
@@ -173,10 +176,15 @@ class ConsoleServer:
                             samesite="Strict", path="/")
         return response
 
+    async def terms_page(self, request):
+        return web.Response(text=(WEB_DIR / "terms.html").read_text(), content_type="text/html")
+
     async def auth_setup(self, request):
         if self.auth.has_account():
             return web.json_response({"error": "This device already has a parent account. Sign in instead."}, status=409)
         body = await self._auth_body(request)
+        if body.get("accept_terms") is not True:
+            return web.json_response({"error": TERMS_REQUIRED}, status=400)
         if not self.auth.allow_attempt(request.remote or "unknown"):
             return web.json_response({"error": "Too many attempts. Wait one minute and try again."}, status=429,
                                      headers={"Retry-After": "60"})
@@ -186,6 +194,7 @@ class ConsoleServer:
                                         body.get("password", ""), body.get("code", ""))
         except (ValueError, PermissionError) as exc:
             return web.json_response({"error": str(exc)}, status=400)
+        self.auth.record_consent(body.get("username", "").strip())
         return self._signed_in(request, body.get("username", "").strip())
 
     async def auth_login(self, request):
@@ -238,6 +247,8 @@ class ConsoleServer:
 
     async def auth_accept_invite(self, request):
         body = await self._auth_body(request)
+        if body.get("accept_terms") is not True:
+            return web.json_response({"error": TERMS_REQUIRED}, status=400)
         if not self.auth.allow_attempt(request.remote or "unknown"):
             return web.json_response({"error": "Too many attempts. Wait one minute and try again."}, status=429)
         try:
@@ -246,6 +257,7 @@ class ConsoleServer:
                                         body.get("password", ""), body.get("code", ""))
         except ValueError as exc:
             return web.json_response({"error": str(exc)}, status=400)
+        self.auth.record_consent(body.get("username", "").strip())
         return self._signed_in(request, body.get("username", "").strip())
 
     async def caregivers(self, request):

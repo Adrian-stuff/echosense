@@ -12,7 +12,9 @@ EchoSense has one device owner and explicitly invited caregiver accounts. The pa
 
 2. Open http://localhost:8080/login (or `/login` on your device's address).
 3. Copy the device setup code printed in the terminal running EchoSense.
-4. Choose a username and a password or passphrase of 15–128 characters. Confirm the password and create the account.
+4. Choose a username and a password or passphrase of 15–128 characters. Confirm the password, read the [Terms of Use and Privacy Notice](http://localhost:8080/terms) (`/terms`), tick that you accept them, and create the account.
+
+Every account, the owner's and each invited caregiver's, must accept the Terms of Use and Privacy Notice before it is created. The device records the date and the terms version (`TERMS_VERSION` in `echosense/auth.py`) in the `consents` table of the account database. The text matches Appendix A of the research paper.
 
 The setup code is generated each time the server starts and is shown only while no account exists. Creating the account requires the code; registration closes after the first account. No default password is installed. Keep the setup code private until registration is complete.
 
