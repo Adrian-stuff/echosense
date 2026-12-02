@@ -12,7 +12,9 @@
 | Tech stack inventory sheet | [PDF](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.pdf) | [Word](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.docx) |
 | Purposive sampling matrix | [PDF](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.pdf) | [Word](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.docx) |
 
-Machine design (Figure 4 of the paper): [docs/figures/echosense-machine-design.png](docs/figures/echosense-machine-design.png)
+Machine design (Figure 5 of the paper): [docs/figures/echosense-machine-design.png](docs/figures/echosense-machine-design.png)
+
+Theoretical framework (Figure 2 of the paper): [docs/figures/echosense-theoretical-framework.png](docs/figures/echosense-theoretical-framework.png)
 
 **Research title:** *Design and Development of Echo-Sense: A Depth-Sensing Assistive Device with Spatial Audio and Parent Monitoring for Children with Visual and Motor Impairments in Barangay Maysan*
 
