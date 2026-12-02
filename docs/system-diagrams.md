@@ -22,7 +22,7 @@ See the [whole-system operational flowchart](system-flowchart.md) for decision p
 
 ## Figure 3. Context-level diagram of NOA by biped.ai
 
-![NOA exchanges commands and feedback with the wearer, captures visual input from the surroundings, and uses external routing and AI services.](figures/noa-context-dfd.svg)
+![NOA exchanges commands and feedback with the wearer and uses external routing and AI services.](figures/noa-context-dfd.svg)
 
 This reconstruction places the NOA vest, companion app, and paired audio output inside one system boundary. The wearer supplies button commands, settings, and destinations. The system returns spatial obstacle alerts, spoken navigation, and scene descriptions. Google Maps and Google Gemini represent the external services identified by biped.ai. The arrows show functional exchanges at the system boundary. [NOA user manual](https://biped.ai/en/user-manual), [NOA orientation and mobility guide](https://www.biped.ai/en/o-m-guide/), [NOA product overview](https://biped.ai/).
 
