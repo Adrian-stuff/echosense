@@ -66,9 +66,9 @@ EchoSense is closest in design to Lucio-Naranjo et al. (2026), which also carrie
 
 ## Figure 4. Features offered by EchoSense and similar systems
 
-![Bar chart of features met out of six. EchoSense (proposed) 6, Sound of Vision 5.5, The vOICe 4, NOA 3.5, .lumen, WeWALK, UltraCane, Glide and Alcasid et al. 3 each, Malubay et al. 2.5, OrCam 2, Envision 1.5, Apple Magnifier and Soundscape 1, Be My Eyes 0.5, and Seeing AI, Google Lookout, Lazarillo and BlindSquare 0.](figures/echosense-comparison-chart.svg)
+![Bar chart of features met out of six. EchoSense (proposed) 6, Sound of Vision 5, NOA, .lumen, WeWALK, UltraCane and Glide 3 each, The vOICe, Alcasid et al., Malubay et al. and OrCam 2 each, and Envision and Apple Magnifier 1 each.](figures/echosense-comparison-chart.svg)
 
-Counts the six features in Table 1, with ◐ counted as 0.5. The hatched bar marks EchoSense as proposed and not yet field-tested.
+Counts the six features in Table 1. The hatched bar marks EchoSense as proposed and not yet field-tested.
 
 ### Sources
 
