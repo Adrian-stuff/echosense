@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1036" viewBox="0 0 1260 1036" role="img" aria-labelledby="title desc">
 <title id="title">Table 1. Comparison of EchoSense and similar systems</title>
-<desc id="desc">EchoSense (proposed): Detects obstacles Yes, Head-level warning Yes, Spatial sound Yes, Hands-free Yes, Works without a phone Yes, Training mode Yes. Sound of Vision: Detects obstacles Yes, Head-level warning Yes, Spatial sound Partly, Hands-free Yes, Works without a phone Yes, Training mode Yes. The vOICe: Detects obstacles Partly, Head-level warning Partly, Spatial sound Partly, Hands-free Partly, Works without a phone Yes, Training mode Yes. NOA by biped.ai: Detects obstacles Yes, Head-level warning Yes, Spatial sound Partly, Hands-free Yes, Works without a phone No, Training mode No. .lumen Glasses: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free Yes, Works without a phone No, Training mode No. WeWALK Smart Cane 2: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. UltraCane: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. Glide by Glidance: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. Alcasid et al. (2022): Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free Partly, Works without a phone Partly, Training mode No. Malubay et al. (2024): Detects obstacles Yes, Head-level warning Partly, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. OrCam MyEye: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Yes, Works without a phone Yes, Training mode No. Envision Glasses: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Yes, Works without a phone Partly, Training mode No. Apple Magnifier Detection Mode: Detects obstacles Yes, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Microsoft Soundscape: Detects obstacles No, Head-level warning No, Spatial sound Partly, Hands-free Partly, Works without a phone No, Training mode No. Be My Eyes / Be My AI: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Partly, Works without a phone No, Training mode No. Seeing AI: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Google Lookout: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Lazarillo: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. BlindSquare: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No.</desc>
+<desc id="desc">Sound of Vision: Detects obstacles Yes, Head-level warning Yes, Spatial sound Partly, Hands-free Yes, Works without a phone Yes, Training mode Yes. The vOICe: Detects obstacles Partly, Head-level warning Partly, Spatial sound Partly, Hands-free Partly, Works without a phone Yes, Training mode Yes. NOA by biped.ai: Detects obstacles Yes, Head-level warning Yes, Spatial sound Partly, Hands-free Yes, Works without a phone No, Training mode No. .lumen Glasses: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free Yes, Works without a phone No, Training mode No. WeWALK Smart Cane 2: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. UltraCane: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. Glide by Glidance: Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. Alcasid et al. (2022): Detects obstacles Yes, Head-level warning Yes, Spatial sound No, Hands-free Partly, Works without a phone Partly, Training mode No. Malubay et al. (2024): Detects obstacles Yes, Head-level warning Partly, Spatial sound No, Hands-free No, Works without a phone Yes, Training mode No. OrCam MyEye: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Yes, Works without a phone Yes, Training mode No. Envision Glasses: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Yes, Works without a phone Partly, Training mode No. Apple Magnifier Detection Mode: Detects obstacles Yes, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Microsoft Soundscape: Detects obstacles No, Head-level warning No, Spatial sound Partly, Hands-free Partly, Works without a phone No, Training mode No. Be My Eyes / Be My AI: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free Partly, Works without a phone No, Training mode No. Seeing AI: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Google Lookout: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. Lazarillo: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. BlindSquare: Detects obstacles No, Head-level warning No, Spatial sound No, Hands-free No, Works without a phone No, Training mode No. EchoSense (proposed): Detects obstacles Yes, Head-level warning Yes, Spatial sound Yes, Hands-free Yes, Works without a phone Yes, Training mode Yes.</desc>
 <style>text{fill:#20242a;font-family:Arial,Helvetica,sans-serif}.figure{font:bold 24px Georgia,serif}.title{font:italic 30px Georgia,serif}.header{font-size:16px;font-weight:700}.tool{font-size:17px}.mark{font-size:20px}.note{font-size:15px;fill:#4b545e}.cell{stroke:#777f87;stroke-width:1}</style>
 <rect width="1260" height="1036" fill="white"/>
 <text x="48" y="49" class="figure">Table 1</text>
@@ -22,56 +22,56 @@
 <text x="1013.0" y="168" class="header" text-anchor="middle">phone</text>
 <rect x="1088" y="120" width="150" height="66" fill="#e8ebee" class="cell"/>
 <text x="1163.0" y="159" class="header" text-anchor="middle">Training mode</text>
-<rect x="38" y="186" width="300" height="40" fill="#f3f4f6" class="cell"/>
-<text x="54" y="212" class="tool" font-weight="700">EchoSense (proposed)</text>
-<rect x="338" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<rect x="38" y="186" width="300" height="40" fill="white" class="cell"/>
+<text x="54" y="212" class="tool">Sound of Vision</text>
+<rect x="338" y="186" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
-<rect x="488" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<rect x="488" y="186" width="150" height="40" fill="white" class="cell"/>
 <text x="563.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
-<rect x="638" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
-<text x="713.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
-<rect x="788" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<rect x="638" y="186" width="150" height="40" fill="white" class="cell"/>
+<text x="713.0" y="213" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<rect x="788" y="186" width="150" height="40" fill="white" class="cell"/>
 <text x="863.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
-<rect x="938" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<rect x="938" y="186" width="150" height="40" fill="white" class="cell"/>
 <text x="1013.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
-<rect x="1088" y="186" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<rect x="1088" y="186" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="213" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="38" y="226" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="252" class="tool">Sound of Vision</text>
+<text x="54" y="252" class="tool">The vOICe</text>
 <rect x="338" y="226" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="253" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="413.0" y="253" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="488" y="226" width="150" height="40" fill="white" class="cell"/>
-<text x="563.0" y="253" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="563.0" y="253" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="638" y="226" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="253" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="788" y="226" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="253" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="863.0" y="253" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="938" y="226" width="150" height="40" fill="white" class="cell"/>
 <text x="1013.0" y="253" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="1088" y="226" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="253" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="38" y="266" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="292" class="tool">The vOICe</text>
+<text x="54" y="292" class="tool">NOA by biped.ai</text>
 <rect x="338" y="266" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="293" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="413.0" y="293" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="266" width="150" height="40" fill="white" class="cell"/>
-<text x="563.0" y="293" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="563.0" y="293" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="638" y="266" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="293" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="788" y="266" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="293" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="863.0" y="293" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="938" y="266" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="293" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="1013.0" y="293" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="1088" y="266" width="150" height="40" fill="white" class="cell"/>
-<text x="1163.0" y="293" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="1163.0" y="293" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="306" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="332" class="tool">NOA by biped.ai</text>
+<text x="54" y="332" class="tool">.lumen Glasses</text>
 <rect x="338" y="306" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="333" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="306" width="150" height="40" fill="white" class="cell"/>
 <text x="563.0" y="333" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="638" y="306" width="150" height="40" fill="white" class="cell"/>
-<text x="713.0" y="333" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="713.0" y="333" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="306" width="150" height="40" fill="white" class="cell"/>
 <text x="863.0" y="333" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="938" y="306" width="150" height="40" fill="white" class="cell"/>
@@ -79,7 +79,7 @@
 <rect x="1088" y="306" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="333" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="346" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="372" class="tool">.lumen Glasses</text>
+<text x="54" y="372" class="tool">WeWALK Smart Cane 2</text>
 <rect x="338" y="346" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="373" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="346" width="150" height="40" fill="white" class="cell"/>
@@ -87,13 +87,13 @@
 <rect x="638" y="346" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="373" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="346" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="373" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="863.0" y="373" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="938" y="346" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="373" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="1013.0" y="373" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="1088" y="346" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="373" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="386" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="412" class="tool">WeWALK Smart Cane 2</text>
+<text x="54" y="412" class="tool">UltraCane</text>
 <rect x="338" y="386" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="413" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="386" width="150" height="40" fill="white" class="cell"/>
@@ -107,7 +107,7 @@
 <rect x="1088" y="386" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="413" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="426" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="452" class="tool">UltraCane</text>
+<text x="54" y="452" class="tool">Glide by Glidance</text>
 <rect x="338" y="426" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="453" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="426" width="150" height="40" fill="white" class="cell"/>
@@ -121,7 +121,7 @@
 <rect x="1088" y="426" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="453" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="466" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="492" class="tool">Glide by Glidance</text>
+<text x="54" y="492" class="tool">Alcasid et al. (2022)</text>
 <rect x="338" y="466" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="493" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="466" width="150" height="40" fill="white" class="cell"/>
@@ -129,41 +129,41 @@
 <rect x="638" y="466" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="493" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="466" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="493" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="863.0" y="493" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="938" y="466" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="493" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="1013.0" y="493" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="1088" y="466" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="493" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="506" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="532" class="tool">Alcasid et al. (2022)</text>
+<text x="54" y="532" class="tool">Malubay et al. (2024)</text>
 <rect x="338" y="506" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="533" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="506" width="150" height="40" fill="white" class="cell"/>
-<text x="563.0" y="533" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="563.0" y="533" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="638" y="506" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="533" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="506" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="533" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="863.0" y="533" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="938" y="506" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="533" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="1013.0" y="533" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="1088" y="506" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="533" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="546" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="572" class="tool">Malubay et al. (2024)</text>
+<text x="54" y="572" class="tool">OrCam MyEye</text>
 <rect x="338" y="546" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="573" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="413.0" y="573" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="546" width="150" height="40" fill="white" class="cell"/>
-<text x="563.0" y="573" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="563.0" y="573" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="638" y="546" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="573" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="546" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="573" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="863.0" y="573" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="938" y="546" width="150" height="40" fill="white" class="cell"/>
 <text x="1013.0" y="573" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="1088" y="546" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="573" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="586" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="612" class="tool">OrCam MyEye</text>
+<text x="54" y="612" class="tool">Envision Glasses</text>
 <rect x="338" y="586" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="613" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="586" width="150" height="40" fill="white" class="cell"/>
@@ -173,45 +173,45 @@
 <rect x="788" y="586" width="150" height="40" fill="white" class="cell"/>
 <text x="863.0" y="613" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="938" y="586" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="613" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="1013.0" y="613" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="1088" y="586" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="613" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="626" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="652" class="tool">Envision Glasses</text>
+<text x="54" y="652" class="tool">Apple Magnifier Detection Mode</text>
 <rect x="338" y="626" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="413.0" y="653" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <rect x="488" y="626" width="150" height="40" fill="white" class="cell"/>
 <text x="563.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="638" y="626" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="626" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="653" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="863.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="938" y="626" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="653" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="1013.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="1088" y="626" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="653" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="666" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="692" class="tool">Apple Magnifier Detection Mode</text>
+<text x="54" y="692" class="tool">Microsoft Soundscape</text>
 <rect x="338" y="666" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="693" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<text x="413.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="666" width="150" height="40" fill="white" class="cell"/>
 <text x="563.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="638" y="666" width="150" height="40" fill="white" class="cell"/>
-<text x="713.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="713.0" y="693" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="788" y="666" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<text x="863.0" y="693" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="938" y="666" width="150" height="40" fill="white" class="cell"/>
 <text x="1013.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="1088" y="666" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="693" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="706" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="732" class="tool">Microsoft Soundscape</text>
+<text x="54" y="732" class="tool">Be My Eyes / Be My AI</text>
 <rect x="338" y="706" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="733" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="706" width="150" height="40" fill="white" class="cell"/>
 <text x="563.0" y="733" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="638" y="706" width="150" height="40" fill="white" class="cell"/>
-<text x="713.0" y="733" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="713.0" y="733" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="706" width="150" height="40" fill="white" class="cell"/>
 <text x="863.0" y="733" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
 <rect x="938" y="706" width="150" height="40" fill="white" class="cell"/>
@@ -219,7 +219,7 @@
 <rect x="1088" y="706" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="733" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="746" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="772" class="tool">Be My Eyes / Be My AI</text>
+<text x="54" y="772" class="tool">Seeing AI</text>
 <rect x="338" y="746" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="773" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="746" width="150" height="40" fill="white" class="cell"/>
@@ -227,13 +227,13 @@
 <rect x="638" y="746" width="150" height="40" fill="white" class="cell"/>
 <text x="713.0" y="773" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="788" y="746" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="773" class="mark" text-anchor="middle" style="fill:#4b545e">◐</text>
+<text x="863.0" y="773" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="938" y="746" width="150" height="40" fill="white" class="cell"/>
 <text x="1013.0" y="773" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="1088" y="746" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="773" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="786" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="812" class="tool">Seeing AI</text>
+<text x="54" y="812" class="tool">Google Lookout</text>
 <rect x="338" y="786" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="813" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="786" width="150" height="40" fill="white" class="cell"/>
@@ -247,7 +247,7 @@
 <rect x="1088" y="786" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="813" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="826" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="852" class="tool">Google Lookout</text>
+<text x="54" y="852" class="tool">Lazarillo</text>
 <rect x="338" y="826" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="853" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="826" width="150" height="40" fill="white" class="cell"/>
@@ -261,7 +261,7 @@
 <rect x="1088" y="826" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="853" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="38" y="866" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="892" class="tool">Lazarillo</text>
+<text x="54" y="892" class="tool">BlindSquare</text>
 <rect x="338" y="866" width="150" height="40" fill="white" class="cell"/>
 <text x="413.0" y="893" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="488" y="866" width="150" height="40" fill="white" class="cell"/>
@@ -274,20 +274,20 @@
 <text x="1013.0" y="893" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
 <rect x="1088" y="866" width="150" height="40" fill="white" class="cell"/>
 <text x="1163.0" y="893" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="38" y="906" width="300" height="40" fill="white" class="cell"/>
-<text x="54" y="932" class="tool">BlindSquare</text>
-<rect x="338" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="413.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="488" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="563.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="638" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="713.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="788" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="863.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="938" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="1013.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
-<rect x="1088" y="906" width="150" height="40" fill="white" class="cell"/>
-<text x="1163.0" y="933" class="mark" text-anchor="middle" style="fill:#8a9199">✗</text>
+<rect x="38" y="906" width="300" height="40" fill="#f3f4f6" class="cell"/>
+<text x="54" y="932" class="tool" font-weight="700">EchoSense (proposed)</text>
+<rect x="338" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="413.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<rect x="488" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="563.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<rect x="638" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="713.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<rect x="788" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="863.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<rect x="938" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="1013.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
+<rect x="1088" y="906" width="150" height="40" fill="#f3f4f6" class="cell"/>
+<text x="1163.0" y="933" class="mark" text-anchor="middle" style="fill:#20242a">✓</text>
 <text x="48" y="980" class="note">✓ = offered and documented in the cited source. ◐ = offered in a limited form. ✗ = not offered, or not documented in the sources reviewed.</text>
 <text x="48" y="1004" class="note">EchoSense marks describe its designed functions, which are not yet field-tested. Sources are listed in docs/system-diagrams.md.</text>
 </svg>

@@ -32,7 +32,6 @@ Each system is checked on six features. A feature column is kept only where Echo
 
 | System | Detects obstacles | Head-level warning | Spatial sound | Hands-free | Works without a phone | Training mode |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EchoSense (proposed)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Sound of Vision [1] | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ |
 | The vOICe [2] | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [NOA by biped.ai [3]](#figure-3-context-level-diagram-of-noa-by-bipedai) | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ |
@@ -45,6 +44,7 @@ Each system is checked on six features. A feature column is kept only where Echo
 | OrCam MyEye [10] | ✗ | ✗ | ✗ | ✓ | ✓ | ✗ |
 | Envision Glasses [11] | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
 | Apple Magnifier Detection Mode [12] | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **EchoSense (proposed)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 
 ✓ = offered and documented in the cited source. ✗ = not offered, or not documented in the sources reviewed. EchoSense marks describe its designed functions, which are not yet field-tested. For Alcasid et al. and Malubay et al., only the abstracts were reviewed. [Download the vector table](figures/echosense-comparison.svg).
