@@ -22,7 +22,7 @@ See the [whole-system operational flowchart](system-flowchart.md) for decision p
 
 ## Figure 3. Context-level diagram of NOA by biped.ai
 
-![NOA exchanges commands and feedback with the wearer, captures visual input from the surroundings, and uses external routing and AI services.](figures/noa-context-dfd.svg)
+![NOA exchanges commands and feedback with the wearer and uses external routing and AI services.](figures/noa-context-dfd.svg)
 
 This reconstruction places the NOA vest, companion app, and paired audio output inside one system boundary. The wearer supplies button commands, settings, and destinations. The system returns spatial obstacle alerts, spoken navigation, and scene descriptions. Google Maps and Google Gemini represent the external services identified by biped.ai. The arrows show functional exchanges at the system boundary. [NOA user manual](https://biped.ai/en/user-manual), [NOA orientation and mobility guide](https://www.biped.ai/en/o-m-guide/), [NOA product overview](https://biped.ai/).
 
@@ -32,7 +32,6 @@ Each system is checked on six features. A feature column is kept only where Echo
 
 | System | Detects obstacles | Head-level warning | Spatial sound | Hands-free | Works without a phone | Training mode |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **EchoSense (proposed)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Sound of Vision [1] | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ |
 | The vOICe [2] | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [NOA by biped.ai [3]](#figure-3-context-level-diagram-of-noa-by-bipedai) | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ |
@@ -45,6 +44,7 @@ Each system is checked on six features. A feature column is kept only where Echo
 | OrCam MyEye [10] | ✗ | ✗ | ✗ | ✓ | ✓ | ✗ |
 | Envision Glasses [11] | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
 | Apple Magnifier Detection Mode [12] | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **EchoSense (proposed)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 
 ✓ = offered and documented in the cited source. ✗ = not offered, or not documented in the sources reviewed. EchoSense marks describe its designed functions, which are not yet field-tested. For Alcasid et al. and Malubay et al., only the abstracts were reviewed. [Download the vector table](figures/echosense-comparison.svg).
@@ -66,9 +66,9 @@ EchoSense is closest in design to Lucio-Naranjo et al. (2026), which also carrie
 
 ## Figure 4. Features offered by EchoSense and similar systems
 
-![Bar chart of features met out of six. EchoSense (proposed) 6, Sound of Vision 5.5, The vOICe 4, NOA 3.5, .lumen, WeWALK, UltraCane, Glide and Alcasid et al. 3 each, Malubay et al. 2.5, OrCam 2, Envision 1.5, Apple Magnifier and Soundscape 1, Be My Eyes 0.5, and Seeing AI, Google Lookout, Lazarillo and BlindSquare 0.](figures/echosense-comparison-chart.svg)
+![Bar chart of features met out of six. EchoSense (proposed) 6, Sound of Vision 5, NOA, .lumen, WeWALK, UltraCane and Glide 3 each, The vOICe, Alcasid et al., Malubay et al. and OrCam 2 each, and Envision and Apple Magnifier 1 each.](figures/echosense-comparison-chart.svg)
 
-Counts the six features in Table 1, with ◐ counted as 0.5. The hatched bar marks EchoSense as proposed and not yet field-tested.
+Counts the six features in Table 1. The hatched bar marks EchoSense as proposed and not yet field-tested.
 
 ### Sources
 

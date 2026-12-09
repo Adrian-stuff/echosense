@@ -54,13 +54,16 @@ def test_caregiver_roles_invitation_reuse_revocation_and_training(tmp_path):
                 invitation = await (await owner.post('/api/caregivers/invite', headers=owner_headers,
                     json={"username": name, "role": role})).json()
                 member = await client()
-                accepted = await member.post('/api/auth/accept-invite', headers={"Origin": origin},
+                refused = await member.post('/api/auth/accept-invite', headers={"Origin": origin},
                     json={"username": name, "password": PASSWORD, "code": invitation["code"]})
+                assert refused.status == 400  # terms not accepted; the invitation stays usable
+                accepted = await member.post('/api/auth/accept-invite', headers={"Origin": origin},
+                    json={"username": name, "password": PASSWORD, "code": invitation["code"], "accept_terms": True})
                 assert accepted.status == 200
                 status = await (await member.get('/api/auth/status')).json()
                 members[name] = member, status
                 retry = await member.post('/api/auth/accept-invite', headers={"Origin": origin},
-                    json={"username": name, "password": PASSWORD, "code": invitation["code"]})
+                    json={"username": name, "password": PASSWORD, "code": invitation["code"], "accept_terms": True})
                 assert retry.status == 400
             viewer, viewer_status = members["viewer"]
             assert (await viewer.get('/parents')).status == 200

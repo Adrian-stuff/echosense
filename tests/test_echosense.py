@@ -587,6 +587,36 @@ def test_sensitivity_levels(cfg):
         assert any(abs(o["r"] - 2.0) < 0.1 for o in res.reported), level
 
 
+def test_sound_interval_scales_beeps_but_not_the_urgent_burst():
+    son = Sonifier(48000, StructuralHRTF(48000), range_limit=2.5)
+    normal_far, normal_near, urgent = son.interval(2.0, 0), son.interval(1.0, 0), son.interval(0.4, 0)
+    son.interval_scale = 2.0
+    assert son.interval(2.0, 0) == pytest.approx(2 * normal_far)
+    assert son.interval(1.0, 0) == pytest.approx(2 * normal_near)
+    assert son.interval(0.4, 0) == urgent  # "very close" always sounds the same
+    son.interval_scale = 0.5
+    assert son.interval(2.0, 0) == pytest.approx(0.5 * normal_far)
+    assert son.interval(0.7, 0) > urgent  # spacing never collapses into the urgent burst
+
+
+def test_sound_interval_setting_persists_and_is_clamped(tmp_path, cfg):
+    from echosense.app import EchoSense
+    app = EchoSense(cfg, source="sim", audio="none", settings_path=str(tmp_path / "s.json"))
+    assert app.sonifier.interval_scale == 1.0
+    app.set_setting("sound_interval", 1.5)
+    assert app.sonifier.interval_scale == 1.5
+    assert SettingsStore(tmp_path / "s.json").s.sound_interval == 1.5
+    app.set_setting("sound_interval", 9)
+    assert app.sonifier.interval_scale == 2.0
+    with pytest.raises(ValueError):
+        app.set_setting("sound_interval", "fast")
+    with pytest.raises(ValueError):
+        app.set_setting("sound_interval", float("nan"))
+    assert app.sonifier.interval_scale == 2.0
+    restarted = EchoSense(cfg, source="sim", audio="none", settings_path=str(tmp_path / "s.json"))
+    assert restarted.sonifier.interval_scale == 2.0
+
+
 def test_sensitivity_setting_persists_and_limits_cues(tmp_path, cfg):
     from echosense.app import EchoSense
     app = EchoSense(cfg, source="sim", audio="none", settings_path=str(tmp_path / "s.json"))

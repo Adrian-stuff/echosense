@@ -21,6 +21,11 @@ ROLE_PERMISSIONS = {
 }
 
 
+# Version of the Terms of Use and Privacy Notice shown at /terms. Raise it when the text changes.
+TERMS_VERSION = "1.0"
+TERMS_REQUIRED = "Read and accept the Terms of Use and Privacy Notice to create an account."
+
+
 def password_hash(password: str, salt: bytes) -> bytes:
     # OWASP's memory-constrained scrypt profile (16 MiB, five passes).
     return hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**14, r=8, p=5,
@@ -66,6 +71,10 @@ class AuthStore:
                 CREATE TABLE IF NOT EXISTS invitations (
                     digest TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL,
                     role TEXT NOT NULL, expires REAL NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS consents (
+                    user_id INTEGER NOT NULL, kind TEXT NOT NULL, version TEXT NOT NULL,
+                    accepted_at REAL NOT NULL
                 );
             """)
             # Upgrade the original single-account database without resetting passwords or cookies.
@@ -168,6 +177,21 @@ class AuthStore:
         with self.connect() as db:
             db.execute("UPDATE users SET salt=?, password=? WHERE id=?", (salt, hashed, row["id"]))
             db.execute("DELETE FROM sessions")
+
+    def record_consent(self, username: str, kind: str = "terms", version: str = TERMS_VERSION):
+        """Keep the date each account accepted the Terms of Use and Privacy Notice."""
+        with self.connect() as db:
+            row = db.execute("SELECT id FROM users WHERE username=?", (username,)).fetchone()
+            if row is None:
+                raise ValueError("Unknown account.")
+            db.execute("INSERT INTO consents(user_id,kind,version,accepted_at) VALUES(?,?,?,?)",
+                       (row["id"], kind, version, time.time()))
+
+    def consents(self, username: str) -> list[dict]:
+        with self.connect() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT c.kind,c.version,c.accepted_at FROM consents c JOIN users u ON c.user_id=u.id "
+                "WHERE u.username=? ORDER BY c.accepted_at", (username,))]
 
     def user(self, username: str) -> dict | None:
         with self.connect() as db:

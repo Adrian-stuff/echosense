@@ -12,7 +12,9 @@
 | Tech stack inventory sheet | [PDF](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.pdf) | [Word](docs/paper/ECHO-SENSE-TECH-STACK-INVENTORY-SHEET.docx) |
 | Purposive sampling matrix | [PDF](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.pdf) | [Word](docs/paper/ECHO-SENSE-Purposive-Research-Matrix.docx) |
 
-Machine design (Figure 4 of the paper): [docs/figures/echosense-machine-design.png](docs/figures/echosense-machine-design.png)
+Machine design (Figure 5 of the paper): [docs/figures/echosense-machine-design.png](docs/figures/echosense-machine-design.png)
+
+Theoretical framework (Figure 2 of the paper): [docs/figures/echosense-theoretical-framework.png](docs/figures/echosense-theoretical-framework.png)
 
 **Research title:** *Design and Development of Echo-Sense: A Depth-Sensing Assistive Device with Spatial Audio and Parent Monitoring for Children with Visual and Motor Impairments in Barangay Maysan*
 
@@ -152,6 +154,13 @@ Kinect into the computer directly or into a powered hub, not through a chain of 
   material colours) with every detected obstacle boxed and labelled. *Camera colours* paints the
   3D point cloud with the real colours. The colour stream only runs while someone is watching it,
   so the device pays nothing for it otherwise. The Kinect v2 bridge streams depth only for now.
+* **Parent space camera**: on the parent page's Overview, choose *View → Color camera*. Detected
+  obstacles are boxed and labelled with their distance (*Show detected obstacles* turns this off).
+  Snapshots and recorded clips include the boxes. Sensors without a colour camera say so.
+* **Sound interval** (console *Device controls*, parent page *EchoSense device → Sound cues*): spaces
+  every beep closer together (×0.5) or further apart (×2.0). It is saved with the other settings.
+  Obstacles nearer than 0.6 m always give the same rapid burst, and beeps never get as fast as that
+  burst, so "very close" always sounds the same.
 * **Full resolution** draws every depth pixel (640×480 on a Kinect v1) instead of every second one.
   Processing already uses the sensor's full resolution and frame rate: nothing is clipped. The
   Fitting card shows the live nearest and farthest depth.
